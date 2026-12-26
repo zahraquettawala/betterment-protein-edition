@@ -23,12 +23,6 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const setWater = (n: number) => updateDay(date, (d) => ({ ...d, water: Math.min(30, Math.max(0, d.water + n)) }));
 
-  // The bar holds one segment per meal, and always leaves the goal at full width.
-  const scale = Math.max(day.goal, sum.protein);
-  const segments = day.total
-    ? [{ id: 'total', color: 'sage', protein: sum.protein }]
-    : MEALS.map((m) => ({ id: m.id, color: m.color, protein: sumEntries(day.meals[m.id]).protein }));
-
   return (
     <div className="space-y-4">
       <div className="flex justify-between gap-1" role="group" aria-label="This week">
@@ -47,7 +41,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
             >
               <span className="block text-xs muted">{format(d, { weekday: 'narrow' })}</span>
               <span className="num block text-[15px] font-semibold" style={{ color: d === today ? 'var(--accent-ink)' : undefined }}>{format(d, { day: 'numeric' })}</span>
-              <span className="mx-auto mt-1 block h-1.5 w-1.5 rounded-full" style={{ background: status === 'hit' ? 'var(--sage-ink)' : status === 'none' ? 'transparent' : 'var(--sage-border)' }} />
+              <span className="mx-auto mt-1 block h-1.5 w-1.5 rounded-full" style={{ background: status === 'hit' ? 'var(--accent-ink)' : status === 'none' ? 'transparent' : 'var(--accent-border)' }} />
             </button>
           );
         })}
@@ -64,30 +58,28 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
 
       {isToday && today < Q1_START && (
         <p className="text-sm soft">
-          Q1 starts in {daysBetween(today, Q1_START)} {daysBetween(today, Q1_START) === 1 ? 'day' : 'days'}. Until then, this is a dress rehearsal.
+          Q1 starts in {daysBetween(today, Q1_START)} {daysBetween(today, Q1_START) === 1 ? 'day' : 'days'}. Until then, consider this pre-law.
         </p>
       )}
 
-      <section className="card p-5" aria-label="Protein">
+      <section className="hero p-5" aria-label="Protein">
         <div className="flex items-end justify-between">
           <p className="num leading-none">
             <span className="serif text-6xl">{protein}</span>
             <span className="ml-2 text-[15px] soft">of {day.goal} g protein</span>
           </p>
         </div>
-        <div className="mt-4 flex h-3 gap-0.5 overflow-hidden rounded-full" style={{ background: 'var(--border-light)' }}>
-          {segments.map((s) => (
-            <span key={s.id} className="grow h-full" style={{ width: `${(s.protein / scale) * 100}%`, flex: 'none', background: `var(--${s.color})`, display: s.protein ? undefined : 'none' }} />
-          ))}
+        <div className="mt-4 h-3 overflow-hidden rounded-full" style={{ background: 'rgb(255 255 255 / .75)' }}>
+          <span className="grow block h-full rounded-full" style={{ width: `${Math.min(100, (sum.protein / day.goal) * 100)}%`, background: 'var(--accent-ink)' }} />
         </div>
-        <p className="mt-3 text-sm" style={{ color: hit ? 'var(--sage-ink)' : 'var(--text-2)' }} aria-live="polite">
+        <p className="mt-3 text-sm" style={{ fontWeight: hit ? 600 : 400 }} aria-live="polite">
           {progressLine(date, dayStatus(day), sum.protein, day.goal)}
-          {settings.showCalories && <span className="num muted"> · {Math.round(sum.calories)} calories</span>}
+          {settings.showCalories && <span className="num"> · {Math.round(sum.calories)} calories</span>}
         </p>
       </section>
 
       {note && (
-        <section className="rounded-2xl p-4" style={{ background: 'var(--accent-bg)', border: '1px solid var(--accent-border)' }} aria-label="Reminder">
+        <section className="card p-4" aria-label="Reminder">
           <p className="text-[15px]">{note.text}</p>
           {(note.water || note.meal) && (
             <div className="mt-3 flex flex-wrap gap-2">
@@ -118,7 +110,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
               return (
                 <div key={m.id} className="row py-1">
                   <button className="flex min-h-14 w-full items-center gap-3 py-2 text-left" onClick={() => setMeal(m.id)}>
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: `var(--${m.color})` }} />
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: `var(--${m.id})` }} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-semibold">{m.label}</span>
                       {entries.length > 0 && (
@@ -162,7 +154,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
         </div>
         <div className="mt-3 flex gap-1" aria-hidden>
           {Array.from({ length: settings.waterGoal }, (_, i) => (
-            <span key={i} className="h-2 flex-1 rounded-full" style={{ background: i < day.water ? 'var(--sage)' : 'var(--border-light)' }} />
+            <span key={i} className="h-2 flex-1 rounded-full" style={{ background: i < day.water ? 'var(--lunch)' : 'var(--border-light)' }} />
           ))}
         </div>
       </section>
@@ -170,7 +162,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
       {meal && <MealSheet state={state} date={date} meal={meal} onClose={() => setMeal(null)} />}
       {totalOpen && (
         <Sheet title="Total for the day" onClose={() => setTotalOpen(false)}>
-          <p className="mb-4 text-sm soft">A best guess is fine, nobody is auditing you. This replaces the meals for the day.</p>
+          <p className="mb-4 text-sm soft">A best guess is fine. This number replaces the meals for the day.</p>
           <NumberForm
             showCalories={settings.showCalories}
             initial={day.total}

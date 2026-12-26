@@ -1,30 +1,30 @@
 import { daysBetween, type DayStatus } from './logic.ts';
 
-// The jokes. Keep them about food, water and friendship. Never about her body,
-// her weight, or anything she did or didn't eat.
+// The voice is Elle Woods: polished, warm, sure of herself. Compliment her mind and
+// her preparation. Never mention her body, her weight, or what she did or didn't eat.
 const DAILY = [
-  'Vibes are great, but they contain zero grams of protein.',
-  'Somewhere, a chickpea believes in you.',
-  'Main character energy, now with more protein.',
-  'A protein shake is just a milkshake with a job.',
-  'You are basically a houseplant with opinions. Drink some water.',
-  'Math, but make it lunch.',
-  'The Greek yogurt is rooting for you.',
-  'Lentils: small, humble, kind of iconic.',
-  "Today's agenda: eat, sip, be a delight.",
-  'Be like tofu. Absorb only the good stuff.',
-  'Nobody asked, but edamame is a top-tier snack.',
-  'This app has one job, and it is obsessed with you.',
-  'Eggs: the original meal prep.',
-  'Your group chat is proud of you. Probably.',
+  'Never underestimate a woman with a plan.',
+  'You have a case to win and a lunch to log.',
+  'Be the most prepared person in the room. Bring a snack.',
+  'Ambition suits you.',
+  'Every great case is built one meal at a time.',
+  'Brilliant, prepared and fully hydrated.',
+  'Court is in session. Water first.',
+  'The evidence is clear: you are doing great.',
+  'Good posture, good notes, good protein.',
+  'You belong in every room you walk into.',
+  "Today's strategy: show up, sip water, be brilliant.",
+  'Let the record show that you showed up.',
+  'Kind, clever and very well fed.',
+  'Preparation is always in style.',
 ];
 
 const MET = [
-  'Goal met. Somebody alert the group chat.',
-  'Goal met. The chickpeas are weeping with joy.',
-  'Goal met. Please hold for applause.',
-  'Goal met. Iconic behavior.',
-  'Goal met. Put it on your résumé.',
+  "Goal met. What, like it's hard?",
+  'Goal met. No further questions.',
+  'Goal met. The verdict is unanimous.',
+  'Goal met. Case closed.',
+  'Goal met. The record will reflect it.',
 ];
 
 // One per calendar day, so the line stays put all day and changes overnight.
@@ -38,7 +38,7 @@ export const dailyQuip = (date: string) => pick(DAILY, date);
 export function progressLine(date: string, status: DayStatus, protein: number, goal: number): string {
   if (status === 'hit') return pick(MET, date);
   const left = `${Math.max(1, Math.ceil(goal - protein))} g to go.`;
-  if (protein === 0) return `${left} Every legend starts at zero.`;
-  if (status === 'close') return `${left} So close the yogurt can taste it.`;
-  return protein >= goal / 2 ? `${left} Past halfway, no big deal.` : `${left} We're just getting warmed up.`;
+  if (protein === 0) return `${left} Opening arguments begin.`;
+  if (status === 'close') return `${left} The verdict is almost in.`;
+  return protein >= goal / 2 ? `${left} The case is building.` : `${left} A strong opening.`;
 }

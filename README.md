@@ -1,6 +1,6 @@
 # Betterment Protein Edition
 
-A simple protein tracker for Shivani's 2027 goals, starting with Q1 (January 1 to March 31). Based on Betterment Shredded, but pinker.
+A simple protein tracker for Shivani's 2027 goals, starting with Q1 (January 1 to March 31). Based on Betterment Shredded, in soft blue.
 
 ## Put it on a phone
 

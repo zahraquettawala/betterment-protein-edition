@@ -58,7 +58,7 @@ export default function Welcome({ today }: { today: string }) {
           {goalText && !ok ? 'Enter a number from 10 to 400.' : 'You can change this anytime in Settings.'}
         </p>
         <div className="mt-2">
-          <Stepper label="Goal days a week" hint="Perfection is not on the menu" value={daysPerWeek} min={1} max={7} onChange={setDays} />
+          <Stepper label="Goal days a week" hint="No need to be perfect every day" value={daysPerWeek} min={1} max={7} onChange={setDays} />
         </div>
         <button className="btn btn-main mt-3 w-full" disabled={!ok}>Get started</button>
       </form>

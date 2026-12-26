@@ -34,10 +34,10 @@ export type AppState = {
   skippedWeighIns: string[];
 };
 
-export const MEALS: { id: MealId; label: string; color: string }[] = [
-  { id: 'breakfast', label: 'Breakfast', color: 'sage' },
-  { id: 'lunch', label: 'Lunch', color: 'accent' },
-  { id: 'snack', label: 'Snack', color: 'mauve' },
-  { id: 'dinner', label: 'Dinner', color: 'ochre' },
-  { id: 'drinks', label: 'Drinks', color: 'blue' },
+export const MEALS: { id: MealId; label: string }[] = [
+  { id: 'breakfast', label: 'Breakfast' },
+  { id: 'lunch', label: 'Lunch' },
+  { id: 'snack', label: 'Snack' },
+  { id: 'dinner', label: 'Dinner' },
+  { id: 'drinks', label: 'Drinks' },
 ];

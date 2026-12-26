@@ -4,9 +4,9 @@ import { Q1_END, Q1_START, addDays, dayStatus, dayTotal, daysBetween, format, in
 import type { AppState } from '@/lib/types';
 
 const STYLE: Record<DayStatus, React.CSSProperties> = {
-  hit: { background: 'var(--sage-ink)', color: '#fff' },
-  close: { background: 'var(--sage-border)', color: 'var(--text)' },
-  logged: { background: 'var(--border)', color: 'var(--text)' },
+  hit: { background: 'var(--accent-ink)', color: '#fff' },
+  close: { background: 'var(--snack)', color: 'var(--text)' },
+  logged: { background: 'var(--border-light)', color: 'var(--text)' },
   none: { border: '1px solid var(--border)', color: 'var(--text-muted)' },
 };
 
