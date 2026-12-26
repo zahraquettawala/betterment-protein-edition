@@ -1,6 +1,6 @@
 'use client';
 
-import { favorites, sumEntries } from '@/lib/logic';
+import { addDays, favorites, sumEntries } from '@/lib/logic';
 import { newId, updateDay } from '@/lib/store';
 import { MEALS, type AppState, type Entry, type MealId } from '@/lib/types';
 import NumberForm from './NumberForm';
@@ -11,6 +11,8 @@ export default function MealSheet({ state, date, meal, onClose }: { state: AppSt
   const entries = state.days[date]?.meals[meal] ?? [];
   const label = MEALS.find((m) => m.id === meal)!.label;
   const again = favorites(state, 6);
+  const before = state.days[addDays(date, -1)];
+  const repeat = entries.length || !before || before.total ? [] : before.meals[meal];
 
   const setEntries = (change: (e: Entry[]) => Entry[]) =>
     updateDay(date, (d) => ({ ...d, meals: { ...d.meals, [meal]: change(d.meals[meal]) } }));
@@ -45,6 +47,18 @@ export default function MealSheet({ state, date, meal, onClose }: { state: AppSt
       )}
 
       <NumberForm withName showCalories={showCalories} submitLabel={entries.length ? `Add more to ${label.toLowerCase()}` : `Add ${label.toLowerCase()}`} onSubmit={add} />
+
+      {repeat.length > 0 && (
+        <button
+          className="btn btn-line mt-3 w-full"
+          onClick={() => {
+            setEntries(() => repeat.map((e) => ({ ...e, id: newId() })));
+            onClose();
+          }}
+        >
+          Same as the day before ({Math.round(sumEntries(repeat).protein)} g)
+        </button>
+      )}
 
       {again.length > 0 && (
         <div className="mt-6">

@@ -77,8 +77,8 @@ test('reminder follows the clock and goes quiet when done', () => {
   const d = '2027-01-11';
   assert.deepEqual([reminder(DEFAULTS, d, 8).meal, reminder(DEFAULTS, d, 8).water], ['breakfast', true]);
   assert.equal(reminder(DEFAULTS, d, 13).meal, 'lunch');
-  assert.match(reminder(DEFAULTS, d, 22).text, /One total/);
-  assert.match(reminder(withDays({ [d]: { ...total(90), water: 8 } }), d, 19).text, /caught up/);
+  assert.equal(reminder(DEFAULTS, d, 22).meal, null);
+  assert.deepEqual(reminder(withDays({ [d]: { ...total(90), water: 8 } }), d, 19), { meal: null, water: false });
 });
 
 test('backups are checked on the way in', () => {

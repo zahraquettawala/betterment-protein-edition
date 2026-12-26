@@ -48,11 +48,11 @@ export default function WeekView({ state, today, onDay }: { state: AppState; tod
               <button key={d} disabled={d > today} onClick={() => onDay(d)} className="min-w-0 flex-1 text-center disabled:opacity-50" aria-label={`${format(d, { weekday: 'long' })}, ${total ? `${total} grams` : 'nothing logged'}`}>
                 <span className="flex flex-col-reverse gap-px overflow-hidden rounded-md" style={{ height: CHART, background: 'var(--bg)' }}>
                   {parts.map((p) => (
-                    <span key={p.id} className="block shrink-0" style={{ height: `${(p.p / max) * 100}%`, background: p.id === 'total' ? 'var(--lunch)' : `var(--${p.id})`, display: p.p ? undefined : 'none' }} />
+                    <span key={p.id} className="block shrink-0" style={{ height: `${(p.p / max) * 100}%`, background: p.id === 'total' ? 'var(--breakfast)' : `var(--${p.id})`, display: p.p ? undefined : 'none' }} />
                   ))}
                 </span>
                 <span className="mt-1.5 block text-xs" style={{ color: d === today ? 'var(--accent-ink)' : 'var(--text-2)', fontWeight: d === today ? 700 : 400 }}>{format(d, { weekday: 'short' })}</span>
-                <span className="num block text-[13px] font-semibold" style={{ color: dayStatus(day) === 'hit' ? 'var(--accent-ink)' : undefined }}>{total || '–'}</span>
+                <span className="num block text-[13px] font-semibold" style={{ color: dayStatus(day) === 'hit' ? 'var(--hit)' : undefined }}>{total || '–'}</span>
               </button>
             );
           })}

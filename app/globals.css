@@ -4,25 +4,28 @@
   --font-sans: 'DM Sans', sans-serif;
   --font-serif: 'DM Serif Display', serif;
 
-  --bg: #FAFCFE;
+  --bg: #F5F1EC;
   --surface: #FFFFFF;
-  --text: #191D21;
-  --text-2: #505A63;
-  --text-muted: #68737D;
-  --border: #E2E9EF;
-  --border-light: #EDF2F6;
+  --text: #1A1714;
+  --text-2: #6B6560;
+  --text-muted: #7A726A;
+  --border: #E8E3DC;
+  --border-light: #F0EBE4;
 
-  /* The soft fill for the main card and buttons, and the deep shade for text. */
-  --accent: #C9DFF1;
-  --accent-ink: #355C7D;
-  --accent-border: #B3D0E6;
+  --accent: #C17B5C;
+  --accent-ink: #9A563A;
+  --accent-border: #EAC9B8;
 
-  /* One color family, dark to light, so the charts stay calm. */
-  --breakfast: #355C7D;
-  --lunch: #6F9ABD;
-  --snack: #A0C2DC;
-  --dinner: #C9DFF1;
-  --drinks: #C0C7CD;
+  /* Green always means goal met. */
+  --hit: #4B6E59;
+  --hit-soft: #C4DAD1;
+
+  /* Meals, used only in the week chart. */
+  --breakfast: #7D9E8A;
+  --lunch: #C17B5C;
+  --snack: #A88898;
+  --dinner: #D0AC6A;
+  --drinks: #8FA3B5;
 }
 
 body {
@@ -40,10 +43,9 @@ button:disabled { cursor: default; }
 .muted { color: var(--text-muted); }
 .soft { color: var(--text-2); }
 .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
-.hero { background: var(--accent); border-radius: 16px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
 .btn { min-height: 44px; padding: 0 18px; border-radius: 12px; font-size: 15px; font-weight: 600; }
-.btn-main { background: var(--accent); color: var(--text); }
+.btn-main { background: var(--accent-ink); color: #fff; }
 .btn-main:disabled { opacity: .4; }
 .btn-line { background: var(--surface); border: 1px solid var(--border); color: var(--text-2); }
 .btn-text { min-height: 44px; font-size: 14px; font-weight: 500; color: var(--accent-ink); }
@@ -59,10 +61,10 @@ dialog.sheet {
   margin: auto auto 0; width: 100%; max-width: 28rem; max-height: 88dvh; padding: 0; border: 0;
   border-radius: 24px 24px 0 0; background: var(--bg); color: var(--text); overflow-y: auto; overscroll-behavior: contain;
 }
-dialog.sheet::backdrop { background: rgb(25 29 33 / .4); }
-.switch { appearance: none; width: 48px; height: 28px; flex: none; border-radius: 14px; background: #C8D0D7; position: relative; cursor: pointer; transition: background .15s; }
+dialog.sheet::backdrop { background: rgb(26 23 20 / .4); }
+.switch { appearance: none; width: 48px; height: 28px; flex: none; border-radius: 14px; background: #CFC8BF; position: relative; cursor: pointer; transition: background .15s; }
 .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
-.switch:checked { background: var(--accent-ink); }
+.switch:checked { background: var(--hit); }
 .switch:checked::after { transform: translateX(20px); }
 .grow { transition: width .3s ease; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

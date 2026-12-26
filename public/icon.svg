@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#C9DFF1"/>
-  <g fill="#6F9ABD">
+  <rect width="512" height="512" fill="#F5F1EC"/>
+  <g fill="#DDA98F">
     <rect x="136" y="292" width="112" height="84" rx="18"/>
     <rect x="264" y="292" width="112" height="84" rx="18"/>
-    <rect x="136" y="192" width="240" height="84" rx="18" fill="#355C7D"/>
+    <rect x="136" y="192" width="240" height="84" rx="18" fill="#C17B5C"/>
     <rect x="200" y="124" width="112" height="52" rx="18"/>
   </g>
 </svg>

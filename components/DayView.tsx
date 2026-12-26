@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Q1_START, addDays, daysBetween, dayStatus, dayTotal, emptyDay, format, mondayOf, reminder, sumEntries, weekDays } from '@/lib/logic';
+import { Q1_START, daysBetween, dayStatus, dayTotal, emptyDay, format, mondayOf, reminder, sumEntries, weekDays } from '@/lib/logic';
 import { dailyQuip, progressLine } from '@/lib/quips';
-import { newId, updateDay } from '@/lib/store';
+import { updateDay } from '@/lib/store';
 import { MEALS, type AppState, type MealId } from '@/lib/types';
 import MealSheet from './MealSheet';
 import NumberForm from './NumberForm';
@@ -19,7 +19,6 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
   const hit = dayStatus(day) === 'hit';
   const isToday = date === today;
   const note = isToday ? reminder(state, today, hour) : null;
-  const yesterday = state.days[addDays(date, -1)];
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const setWater = (n: number) => updateDay(date, (d) => ({ ...d, water: Math.min(30, Math.max(0, d.water + n)) }));
 
@@ -41,7 +40,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
             >
               <span className="block text-xs muted">{format(d, { weekday: 'narrow' })}</span>
               <span className="num block text-[15px] font-semibold" style={{ color: d === today ? 'var(--accent-ink)' : undefined }}>{format(d, { day: 'numeric' })}</span>
-              <span className="mx-auto mt-1 block h-1.5 w-1.5 rounded-full" style={{ background: status === 'hit' ? 'var(--accent-ink)' : status === 'none' ? 'transparent' : 'var(--accent-border)' }} />
+              <span className="mx-auto mt-1 block h-1.5 w-1.5 rounded-full" style={{ background: status === 'hit' ? 'var(--hit)' : status === 'none' ? 'transparent' : 'var(--hit-soft)' }} />
             </button>
           );
         })}
@@ -62,33 +61,37 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
         </p>
       )}
 
-      <section className="hero p-5" aria-label="Protein">
+      <section className="card p-5" aria-label="Protein">
         <div className="flex items-end justify-between">
           <p className="num leading-none">
             <span className="serif text-6xl">{protein}</span>
             <span className="ml-2 text-[15px] soft">of {day.goal} g protein</span>
           </p>
         </div>
-        <div className="mt-4 h-3 overflow-hidden rounded-full" style={{ background: 'rgb(255 255 255 / .75)' }}>
-          <span className="grow block h-full rounded-full" style={{ width: `${Math.min(100, (sum.protein / day.goal) * 100)}%`, background: 'var(--accent-ink)' }} />
+        <div className="mt-4 h-3 overflow-hidden rounded-full" style={{ background: 'var(--border-light)' }}>
+          <span className="grow block h-full rounded-full" style={{ width: `${Math.min(100, (sum.protein / day.goal) * 100)}%`, background: hit ? 'var(--hit)' : 'var(--accent)' }} />
         </div>
-        <p className="mt-3 text-sm" style={{ fontWeight: hit ? 600 : 400 }} aria-live="polite">
+        <p className="mt-3 text-sm" style={{ color: hit ? 'var(--hit)' : 'var(--text-2)' }} aria-live="polite">
           {progressLine(date, dayStatus(day), sum.protein, day.goal)}
           {settings.showCalories && <span className="num"> · {Math.round(sum.calories)} calories</span>}
         </p>
+        {note && (note.water || note.meal) && (
+          <div className="mt-4 pt-1 -mb-3" style={{ borderTop: '1px solid var(--border-light)' }} role="group" aria-label="Reminder">
+            {note.water && (
+              <div className="flex min-h-11 items-center justify-between gap-3 text-sm">
+                <span>Time for a glass of water</span>
+                <button className="btn-text" onClick={() => setWater(1)}>Drank a glass</button>
+              </div>
+            )}
+            {note.meal && (
+              <div className="flex min-h-11 items-center justify-between gap-3 text-sm">
+                <span>Had {note.meal}?</span>
+                <button className="btn-text" onClick={() => setMeal(note.meal)}>Add {note.meal}</button>
+              </div>
+            )}
+          </div>
+        )}
       </section>
-
-      {note && (
-        <section className="card p-4" aria-label="Reminder">
-          <p className="text-[15px]">{note.text}</p>
-          {(note.water || note.meal) && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {note.water && <button className="btn btn-line" onClick={() => setWater(1)}>Drank a glass</button>}
-              {note.meal && <button className="btn btn-main" onClick={() => setMeal(note.meal)}>Add {note.meal}</button>}
-            </div>
-          )}
-        </section>
-      )}
 
       {day.total ? (
         <section className="card p-4">
@@ -106,11 +109,9 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
           <section className="card px-4" aria-label="Meals">
             {MEALS.map((m) => {
               const entries = day.meals[m.id];
-              const repeat = !entries.length && yesterday && !yesterday.total ? yesterday.meals[m.id] : [];
               return (
                 <div key={m.id} className="row py-1">
                   <button className="flex min-h-14 w-full items-center gap-3 py-2 text-left" onClick={() => setMeal(m.id)}>
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: `var(--${m.id})` }} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-semibold">{m.label}</span>
                       {entries.length > 0 && (
@@ -125,19 +126,11 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
                       <span className="text-sm font-semibold" style={{ color: 'var(--accent-ink)' }}>Add</span>
                     )}
                   </button>
-                  {repeat.length > 0 && (
-                    <button
-                      className="btn-text -mt-2 ml-5.5 text-left text-[13px]"
-                      onClick={() => updateDay(date, (d) => ({ ...d, meals: { ...d.meals, [m.id]: repeat.map((e) => ({ ...e, id: newId() })) } }))}
-                    >
-                      Same as {isToday ? 'yesterday' : 'the day before'} ({Math.round(sumEntries(repeat).protein)} g)
-                    </button>
-                  )}
                 </div>
               );
             })}
           </section>
-          <button className="btn btn-line w-full" onClick={() => setTotalOpen(true)}>
+          <button className="btn-text block w-full" onClick={() => setTotalOpen(true)}>
             Didn&apos;t track meals? Enter your total
           </button>
         </>
@@ -154,7 +147,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
         </div>
         <div className="mt-3 flex gap-1" aria-hidden>
           {Array.from({ length: settings.waterGoal }, (_, i) => (
-            <span key={i} className="h-2 flex-1 rounded-full" style={{ background: i < day.water ? 'var(--lunch)' : 'var(--border-light)' }} />
+            <span key={i} className="h-2 flex-1 rounded-full" style={{ background: i < day.water ? 'var(--breakfast)' : 'var(--border-light)' }} />
           ))}
         </div>
       </section>

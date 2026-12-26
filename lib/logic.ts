@@ -162,7 +162,7 @@ export function favorites(state: AppState, limit: number): Entry[] {
 }
 
 // ---- The reminder at the top of today
-export type Reminder = { text: string; meal: MealId | null; water: boolean };
+export type Reminder = { meal: MealId | null; water: boolean };
 
 export function reminder(state: AppState, today: string, hour: number): Reminder {
   const day = state.days[today] ?? emptyDay(state.settings.goal);
@@ -173,11 +173,6 @@ export function reminder(state: AppState, today: string, hour: number): Reminder
   const due: MealId | null = day.total ? null : hour < 11 ? 'breakfast' : hour < 16 ? 'lunch' : 'dinner';
   const meal = due && day.meals[due].length === 0 ? due : null;
 
-  if (hour >= 21 && !day.total && !isLogged(day)) {
-    return { text: "Didn't track today? One total is plenty.", meal: null, water };
-  }
-  if (meal && water) return { text: `Time for a glass of water. Then add ${meal} when you've had it.`, meal, water };
-  if (meal) return { text: `Add ${meal} when you've had it.`, meal, water };
-  if (water) return { text: 'Time for a glass of water.', meal, water };
-  return { text: "You're all caught up. Court is adjourned.", meal, water };
+  // Late at night with nothing logged, the one-total link is enough. Don't ask about dinner.
+  return { meal: hour >= 21 && !isLogged(day) ? null : meal, water };
 }
