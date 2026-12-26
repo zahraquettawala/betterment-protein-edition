@@ -1,4 +1,4 @@
-export type MealId = 'breakfast' | 'lunch' | 'snack' | 'dinner';
+export type MealId = 'breakfast' | 'lunch' | 'snack' | 'dinner' | 'drinks';
 
 // One thing she logged in a meal. The name is optional: a number alone is enough.
 export type Entry = { id: string; name: string; protein: number; calories?: number };
@@ -39,4 +39,5 @@ export const MEALS: { id: MealId; label: string; color: string }[] = [
   { id: 'lunch', label: 'Lunch', color: 'accent' },
   { id: 'snack', label: 'Snack', color: 'mauve' },
   { id: 'dinner', label: 'Dinner', color: 'ochre' },
+  { id: 'drinks', label: 'Drinks', color: 'blue' },
 ];

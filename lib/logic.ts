@@ -41,7 +41,7 @@ export function sumEntries(entries: Entry[]): { protein: number; calories: numbe
   );
 }
 export function emptyDay(goal: number): Day {
-  return { meals: { breakfast: [], lunch: [], snack: [], dinner: [] }, water: 0, goal };
+  return { meals: { breakfast: [], lunch: [], snack: [], dinner: [], drinks: [] }, water: 0, goal };
 }
 export function dayTotal(day: Day | undefined): { protein: number; calories: number } {
   if (!day) return { protein: 0, calories: 0 };

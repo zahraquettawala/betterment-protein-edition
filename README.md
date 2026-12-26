@@ -10,7 +10,7 @@ A simple protein tracker for Shivani's 2027 goals, starting with Q1 (January 1 t
 
 ## How it works
 
-- **Today** opens on the current day. She enters grams of protein for breakfast, lunch, snack and dinner, or one total for the day.
+- **Today** opens on the current day. She enters grams of protein for breakfast, lunch, snack, dinner and drinks, or one total for the day.
 - **Week** compares goal days with her weekly target. Days that aren't logged are never counted as zero.
 - **Q1** shows every day of the quarter. Short weeks at each end have a smaller target.
 - **Settings** has the protein goal, goal days, water, weight check-in, calories (hidden by default) and backups.
