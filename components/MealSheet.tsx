@@ -26,7 +26,7 @@ export default function MealSheet({ state, date, meal, onClose }: { state: AppSt
           <ul>
             {entries.map((e) => (
               <li key={e.id} className="row flex items-center gap-3 py-1.5">
-                <span className="min-w-0 flex-1 break-words text-[15px]">{e.name || 'Protein'}</span>
+                <span className="min-w-0 flex-1 break-words text-[15px]">{e.name || 'Mystery protein'}</span>
                 <span className="num text-[15px] font-semibold">
                   {e.protein} g{showCalories && e.calories !== undefined ? ` · ${e.calories} cal` : ''}
                 </span>

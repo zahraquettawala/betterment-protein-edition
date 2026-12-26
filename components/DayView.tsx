@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Q1_START, addDays, daysBetween, dayStatus, dayTotal, emptyDay, format, mondayOf, reminder, sumEntries, weekDays } from '@/lib/logic';
+import { dailyQuip, progressLine } from '@/lib/quips';
 import { newId, updateDay } from '@/lib/store';
 import { MEALS, type AppState, type MealId } from '@/lib/types';
 import MealSheet from './MealSheet';
@@ -15,7 +16,6 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
   const day = state.days[date] ?? emptyDay(settings.goal);
   const sum = dayTotal(day);
   const protein = Math.round(sum.protein);
-  const left = Math.max(0, Math.ceil(day.goal - sum.protein));
   const hit = dayStatus(day) === 'hit';
   const isToday = date === today;
   const note = isToday ? reminder(state, today, hour) : null;
@@ -58,12 +58,13 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
         <h1 className="serif mt-1.5 text-3xl leading-tight">
           {isToday ? `${greeting}${settings.name ? `, ${settings.name}` : ''}` : format(date, { weekday: 'long' })}
         </h1>
+        {isToday && <p className="mt-1.5 text-[15px] soft">{dailyQuip(date)}</p>}
         {!isToday && <button className="btn-text" onClick={() => onDate(today)}>Back to today</button>}
       </header>
 
       {isToday && today < Q1_START && (
         <p className="text-sm soft">
-          Q1 starts in {daysBetween(today, Q1_START)} {daysBetween(today, Q1_START) === 1 ? 'day' : 'days'}. Anything you log before then is practice.
+          Q1 starts in {daysBetween(today, Q1_START)} {daysBetween(today, Q1_START) === 1 ? 'day' : 'days'}. Until then, this is a dress rehearsal.
         </p>
       )}
 
@@ -80,7 +81,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
           ))}
         </div>
         <p className="mt-3 text-sm" style={{ color: hit ? 'var(--sage-ink)' : 'var(--text-2)' }} aria-live="polite">
-          {hit ? 'Goal met. Nicely done.' : `${left} g to go`}
+          {progressLine(date, dayStatus(day), sum.protein, day.goal)}
           {settings.showCalories && <span className="num muted"> · {Math.round(sum.calories)} calories</span>}
         </p>
       </section>
@@ -169,7 +170,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
       {meal && <MealSheet state={state} date={date} meal={meal} onClose={() => setMeal(null)} />}
       {totalOpen && (
         <Sheet title="Total for the day" onClose={() => setTotalOpen(false)}>
-          <p className="mb-4 text-sm soft">A best guess is fine. This number is used for the day in place of the meals.</p>
+          <p className="mb-4 text-sm soft">A best guess is fine, nobody is auditing you. This replaces the meals for the day.</p>
           <NumberForm
             showCalories={settings.showCalories}
             initial={day.total}

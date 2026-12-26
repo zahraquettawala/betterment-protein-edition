@@ -4,25 +4,25 @@
   --font-sans: 'DM Sans', sans-serif;
   --font-serif: 'DM Serif Display', serif;
 
-  --bg: #F5F1EC;
+  --bg: #FDF0F3;
   --surface: #FFFFFF;
-  --text: #1A1714;
-  --text-2: #6B6560;
-  --text-muted: #7A726A;
-  --border: #E8E3DC;
-  --border-light: #F0EBE4;
+  --text: #2A1A1F;
+  --text-2: #6B595E;
+  --text-muted: #7D6B70;
+  --border: #F3DCE2;
+  --border-light: #F9E8EC;
 
-  --accent: #C17B5C;
-  --accent-ink: #9A563A;
-  --accent-bg: #FBF0EB;
-  --accent-border: #EAC9B8;
+  --accent: #E0839D;
+  --accent-ink: #B03A62;
+  --accent-bg: #FBDDE5;
+  --accent-border: #F2B8C8;
 
   --sage: #7D9E8A;
   --sage-ink: #4B6E59;
   --sage-bg: #EEF4F1;
   --sage-border: #C4DAD1;
 
-  --mauve: #A88898;
+  --mauve: #A28CC4;
   --ochre: #CFA65B;
   --blue: #7C98B0;
 }
@@ -60,8 +60,8 @@ dialog.sheet {
   margin: auto auto 0; width: 100%; max-width: 28rem; max-height: 88dvh; padding: 0; border: 0;
   border-radius: 24px 24px 0 0; background: var(--bg); color: var(--text); overflow-y: auto; overscroll-behavior: contain;
 }
-dialog.sheet::backdrop { background: rgb(26 23 20 / .4); }
-.switch { appearance: none; width: 48px; height: 28px; flex: none; border-radius: 14px; background: #CFC8BF; position: relative; cursor: pointer; transition: background .15s; }
+dialog.sheet::backdrop { background: rgb(42 26 31 / .4); }
+.switch { appearance: none; width: 48px; height: 28px; flex: none; border-radius: 14px; background: #D6C3C9; position: relative; cursor: pointer; transition: background .15s; }
 .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
 .switch:checked { background: var(--sage-ink); }
 .switch:checked::after { transform: translateX(20px); }

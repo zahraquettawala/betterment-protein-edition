@@ -1,6 +1,6 @@
 # Betterment Protein Edition
 
-A simple protein tracker for Shivani's 2027 goals, starting with Q1 (January 1 to March 31). Same look as Betterment Shredded.
+A simple protein tracker for Shivani's 2027 goals, starting with Q1 (January 1 to March 31). Based on Betterment Shredded, but pinker.
 
 ## Put it on a phone
 
@@ -22,6 +22,7 @@ There are no accounts and no server. Everything she logs stays in her phone's br
 - Weekly read, reminders and Q1 dates: `lib/logic.ts`
 - Defaults: `lib/store.ts`
 - Colors: `app/globals.css`
+- Jokes: `lib/quips.ts`
 
 ```bash
 npm install

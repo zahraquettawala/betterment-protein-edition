@@ -98,11 +98,11 @@ export function weekSummary(state: AppState, monday: string, today: string): Wee
   let detail: string;
   if (need <= 0) {
     headline = 'You met your weekly goal.';
-    detail = `${n(hits, 'goal day')}, and you were aiming for ${target}.`;
+    detail = `${n(hits, 'goal day')}, and you were aiming for ${target}. Take a bow.`;
   } else if (over) {
     if (loggedDays.length === 0) {
       headline = 'Nothing logged this week.';
-      detail = 'You can still fill in any day by tapping it.';
+      detail = 'Very mysterious. You can still fill in any day by tapping it.';
     } else if (average >= state.settings.goal) {
       headline = 'A strong week on average.';
       detail = `You averaged ${average} g on the days you logged, with ${n(hits, 'goal day')}.`;
@@ -112,7 +112,7 @@ export function weekSummary(state: AppState, monday: string, today: string): Wee
     }
   } else if (loggedDays.length === 0) {
     headline = 'A fresh week.';
-    detail = `You're aiming for ${n(target, 'goal day')}. Any ${target} will do.`;
+    detail = `You're aiming for ${n(target, 'goal day')}. Any ${target} will do, we're not picky.`;
   } else if (need < daysLeft) {
     headline = "You're on track.";
     detail = `${n(need, 'more goal day')} to go, with ${n(daysLeft, 'day')} left.`;
@@ -174,10 +174,10 @@ export function reminder(state: AppState, today: string, hour: number): Reminder
   const meal = due && day.meals[due].length === 0 ? due : null;
 
   if (hour >= 21 && !day.total && !isLogged(day)) {
-    return { text: "Didn't track today? One total is plenty.", meal: null, water };
+    return { text: "Didn't track today? One total is plenty. Your secret is safe.", meal: null, water };
   }
-  if (meal && water) return { text: `Time for a glass of water, and add ${meal} when you've had it.`, meal, water };
-  if (meal) return { text: `Add ${meal} when you've had it.`, meal, water };
-  if (water) return { text: 'Time for a glass of water.', meal, water };
-  return { text: "You're all caught up for now.", meal, water };
+  if (meal && water) return { text: `Hydrate, superstar. Then add ${meal} when you've had it.`, meal, water };
+  if (meal) return { text: `Add ${meal} when you've had it. I'm nosy.`, meal, water };
+  if (water) return { text: 'Hydration check. Go sip something.', meal, water };
+  return { text: "You're all caught up. Go be fabulous.", meal, water };
 }
