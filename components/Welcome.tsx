@@ -23,7 +23,7 @@ export default function Welcome({ today }: { today: string }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-10">
       <p className="eyebrow">Betterment Protein Edition</p>
-      <h1 className="serif mt-2 text-4xl leading-tight">Made for you, {DEFAULTS.settings.name}.</h1>
+      <h1 className="serif mt-2 text-3xl leading-tight">You can do anything you set your mind to, {DEFAULTS.settings.name}.</h1>
       <p className="mt-2 text-[15px] soft">
         Your very own protein tracker{today < '2027-04-01' ? `, ${today < Q1_START ? 'starting January 1' : 'all through Q1'}` : ''}.
       </p>
