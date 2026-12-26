@@ -26,7 +26,7 @@ export default function NumberForm({
   const [calories, setCalories] = useState(initial?.calories !== undefined ? String(initial.calories) : '');
   const p = parseAmount(protein, withName ? 500 : 1000);
   const c = parseAmount(calories, 20000);
-  const ok = p !== null && p > 0 && (calories.trim() === '' || c !== null) && (!withName || name.trim() !== '');
+  const ok = p !== null && p > 0 && (calories.trim() === '' || c !== null);
 
   return (
     <form
@@ -37,16 +37,10 @@ export default function NumberForm({
         onSubmit({ name: name.trim(), protein: p, calories: c ?? initial?.calories });
       }}
     >
-      {withName && (
-        <label className="block text-sm font-medium">
-          Name
-          <input className="field mt-1" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} placeholder="My usual smoothie" />
-        </label>
-      )}
       <div className="flex gap-3">
         <label className="block flex-1 min-w-0 text-sm font-medium">
           Protein (g)
-          <input className="field mt-1" inputMode="decimal" value={protein} onChange={(e) => setProtein(e.target.value)} placeholder="30" />
+          <input className="field mt-1" inputMode="decimal" value={protein} onChange={(e) => setProtein(e.target.value)} autoComplete="off" autoFocus />
         </label>
         {showCalories && (
           <label className="block flex-1 min-w-0 text-sm font-medium">
@@ -55,6 +49,12 @@ export default function NumberForm({
           </label>
         )}
       </div>
+      {withName && (
+        <label className="block text-sm font-medium">
+          What was it? <span className="muted">(optional)</span>
+          <input className="field mt-1" value={name} maxLength={60} autoComplete="off" onChange={(e) => setName(e.target.value)} />
+        </label>
+      )}
       <button className="btn btn-main w-full" disabled={!ok}>{submitLabel}</button>
     </form>
   );

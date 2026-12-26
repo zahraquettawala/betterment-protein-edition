@@ -1,7 +1,7 @@
 export type MealId = 'breakfast' | 'lunch' | 'snack' | 'dinner';
 
-export type Block = { id: string; name: string; serving?: string; protein: number; calories?: number };
-export type Entry = Block & { qty: number };
+// One thing she logged in a meal. The name is optional: a number alone is enough.
+export type Entry = { id: string; name: string; protein: number; calories?: number };
 export type Total = { protein: number; calories?: number };
 
 export type Day = {
@@ -32,7 +32,6 @@ export type AppState = {
   days: Record<string, Day>;
   weights: Weight[];
   skippedWeighIns: string[];
-  blocks: Block[];
 };
 
 export const MEALS: { id: MealId; label: string; color: string }[] = [

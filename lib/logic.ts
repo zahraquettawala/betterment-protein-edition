@@ -36,7 +36,7 @@ export function format(key: string, opts: Intl.DateTimeFormatOptions): string {
 // ---- Totals
 export function sumEntries(entries: Entry[]): { protein: number; calories: number } {
   return entries.reduce(
-    (t, e) => ({ protein: t.protein + e.protein * e.qty, calories: t.calories + (e.calories ?? 0) * e.qty }),
+    (t, e) => ({ protein: t.protein + e.protein, calories: t.calories + (e.calories ?? 0) }),
     { protein: 0, calories: 0 },
   );
 }
@@ -144,7 +144,21 @@ export function mealTip(state: AppState, days: string[]): string | null {
   const [low, next] = averages;
   if (next.avg - low.avg < 5) return `Your protein is spread evenly across meals, around ${low.avg} g each.`;
   const label = low.m[0].toUpperCase() + low.m.slice(1);
-  return `${label} is your lightest meal at about ${low.avg} g. That's the easiest place to add a block.`;
+  return `${label} is your lightest meal at about ${low.avg} g. That's the easiest place to add more.`;
+}
+
+// Named things she has logged before, most used first, for one-tap repeats.
+export function favorites(state: AppState, limit: number): Entry[] {
+  const seen = new Map<string, { entry: Entry; count: number }>();
+  for (const date of Object.keys(state.days).sort()) {
+    for (const m of MEALS) {
+      for (const entry of state.days[date].meals[m.id]) {
+        const key = entry.name.trim().toLowerCase();
+        if (key) seen.set(key, { entry, count: (seen.get(key)?.count ?? 0) + 1 });
+      }
+    }
+  }
+  return [...seen.values()].sort((a, b) => b.count - a.count).slice(0, limit).map((f) => f.entry);
 }
 
 // ---- The reminder at the top of today

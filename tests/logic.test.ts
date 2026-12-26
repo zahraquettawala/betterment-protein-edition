@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dayStatus, dayTotal, emptyDay, mealTip, mondayOf, reminder, weekDays, weekSummary } from '../lib/logic.ts';
+import { dayStatus, dayTotal, emptyDay, favorites, mealTip, mondayOf, reminder, weekDays, weekSummary } from '../lib/logic.ts';
 import { DEFAULTS, parseState } from '../lib/store.ts';
 import type { AppState, Day } from '../lib/types.ts';
 
@@ -16,9 +16,9 @@ test('weeks start on Monday, across a year end', () => {
   assert.equal(weekDays('2027-03-08')[6], '2027-03-14'); // clocks change that day
 });
 
-test('a day total replaces the meals, and servings multiply', () => {
+test('a day total replaces the meals, and entries add up', () => {
   const day = emptyDay(100);
-  day.meals.lunch = [{ id: 'a', name: 'A', protein: 20, calories: 100, qty: 1.5 }];
+  day.meals.lunch = [{ id: 'a', name: 'A', protein: 20, calories: 100 }, { id: 'b', name: '', protein: 10, calories: 50 }];
   assert.deepEqual(dayTotal(day), { protein: 30, calories: 150 });
   day.total = { protein: 80 };
   assert.equal(dayTotal(day).protein, 80);
@@ -61,9 +61,9 @@ test('short weeks at the ends of Q1 scale the goal', () => {
 test('meal tip needs three full days', () => {
   const day = (b: number, l: number, d: number): Day => {
     const x = emptyDay(100);
-    x.meals.breakfast = [{ id: 'b', name: 'b', protein: b, qty: 1 }];
-    x.meals.lunch = [{ id: 'l', name: 'l', protein: l, qty: 1 }];
-    x.meals.dinner = [{ id: 'd', name: 'd', protein: d, qty: 1 }];
+    x.meals.breakfast = [{ id: 'b', name: 'b', protein: b }];
+    x.meals.lunch = [{ id: 'l', name: 'l', protein: l }];
+    x.meals.dinner = [{ id: 'd', name: 'd', protein: d }];
     return x;
   };
   const days = weekDays('2027-01-11');
@@ -88,4 +88,14 @@ test('backups are checked on the way in', () => {
   const bad = parseState(JSON.stringify({ ...DEFAULTS, days: { x: {}, '2027-01-12': { meals: { lunch: [{ id: 1 }] } } } }));
   assert.deepEqual(Object.keys(bad!.days), ['2027-01-12']);
   assert.deepEqual(bad!.days['2027-01-12'].meals.lunch, []);
+});
+
+test('favorites are named entries, most used first', () => {
+  const day = (names: string[]): Day => {
+    const d = emptyDay(100);
+    d.meals.lunch = names.map((name) => ({ id: name, name, protein: 10 }));
+    return d;
+  };
+  const s = withDays({ '2027-01-11': day(['Soup', 'Salad', '']), '2027-01-12': day(['salad']) });
+  assert.deepEqual(favorites(s, 5).map((e) => e.name), ['salad', 'Soup']);
 });

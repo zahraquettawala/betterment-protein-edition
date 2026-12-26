@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { emptyDay, toKey } from './logic.ts';
-import { MEALS, type AppState, type Block, type Day, type Entry, type Settings } from './types.ts';
+import { MEALS, type AppState, type Day, type Entry, type Settings } from './types.ts';
 
 const KEY = 'betterment-protein-v1';
 
@@ -21,7 +21,6 @@ export const DEFAULTS: AppState = {
   days: {},
   weights: [],
   skippedWeighIns: [],
-  blocks: [],
 };
 
 export const clock = { now: () => new Date() };
@@ -32,12 +31,11 @@ const num = (v: unknown, min: number, max: number, fallback: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
 const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
 
-function readBlock(v: unknown): Block | null {
+function readEntry(v: unknown): Entry | null {
   if (!isObj(v) || typeof v.id !== 'string' || typeof v.name !== 'string') return null;
-  const block: Block = { id: v.id, name: v.name.slice(0, 60), protein: num(v.protein, 0, 500, 0) };
-  if (typeof v.serving === 'string') block.serving = v.serving;
-  if (typeof v.calories === 'number') block.calories = num(v.calories, 0, 10000, 0);
-  return block;
+  const entry: Entry = { id: v.id, name: v.name.slice(0, 60), protein: num(v.protein, 0, 500, 0) };
+  if (typeof v.calories === 'number') entry.calories = num(v.calories, 0, 10000, 0);
+  return entry;
 }
 
 export function parseState(raw: string): AppState | null {
@@ -69,10 +67,7 @@ export function parseState(raw: string): AppState | null {
     for (const { id } of MEALS) {
       const list = meals[id];
       if (!Array.isArray(list)) continue;
-      day.meals[id] = list.flatMap((e): Entry[] => {
-        const block = readBlock(e);
-        return block ? [{ ...block, qty: num((e as Record<string, unknown>).qty, 0.5, 20, 1) }] : [];
-      });
+      day.meals[id] = list.flatMap((e) => readEntry(e) ?? []);
     }
     if (isObj(value.total)) {
       day.total = { protein: num(value.total.protein, 0, 1000, 0) };
@@ -91,7 +86,6 @@ export function parseState(raw: string): AppState | null {
         : [],
     ),
     skippedWeighIns: list(v.skippedWeighIns).filter(isDate),
-    blocks: list(v.blocks).flatMap((b) => readBlock(b) ?? []),
   };
 }
 
@@ -159,7 +153,7 @@ export function updateSettings(patch: Partial<Settings>) {
     return { ...s, settings, days };
   });
 }
-export const newId = () => `my-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 
 // ---- The clock: "2027-01-21T14". Changes on the hour, and is checked again whenever
 // the app comes back to the front, so an app left open overnight wakes up on the new day.

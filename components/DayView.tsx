@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Q1_START, addDays, daysBetween, dayStatus, dayTotal, emptyDay, format, mondayOf, reminder, sumEntries, weekDays } from '@/lib/logic';
-import { updateDay } from '@/lib/store';
+import { newId, updateDay } from '@/lib/store';
 import { MEALS, type AppState, type MealId } from '@/lib/types';
 import MealSheet from './MealSheet';
 import NumberForm from './NumberForm';
@@ -122,7 +122,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
                       <span className="block text-[15px] font-semibold">{m.label}</span>
                       {entries.length > 0 && (
                         <span className="block text-[13px] leading-snug muted">
-                          {entries.map((e) => (e.qty === 1 ? e.name : `${e.name} × ${e.qty}`)).join(', ')}
+                          {entries.map((e) => e.name).filter(Boolean).join(', ')}
                         </span>
                       )}
                     </span>
@@ -135,7 +135,7 @@ export default function DayView({ state, date, today, hour, onDate }: { state: A
                   {repeat.length > 0 && (
                     <button
                       className="btn-text -mt-2 ml-5.5 text-left text-[13px]"
-                      onClick={() => updateDay(date, (d) => ({ ...d, meals: { ...d.meals, [m.id]: repeat } }))}
+                      onClick={() => updateDay(date, (d) => ({ ...d, meals: { ...d.meals, [m.id]: repeat.map((e) => ({ ...e, id: newId() })) } }))}
                     >
                       Same as {isToday ? 'yesterday' : 'the day before'} ({Math.round(sumEntries(repeat).protein)} g)
                     </button>
